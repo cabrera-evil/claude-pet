@@ -1,6 +1,7 @@
 import { C, type Draw, type Pixels, dots, fill } from '../pixels'
 import { SWEAT } from '../palette'
 import type { Activity } from '../../logic/activity'
+import { drawSeason, seasonOf } from '../season'
 import { drawEyes } from './eyes'
 import type { Mini } from './identity'
 
@@ -16,6 +17,8 @@ export const drawPet = (px: Pixels, member: Mini, frame: number, activity: Activ
   at(1, 2, 8, 1, C.light)
   at(8, 3, 1, 5, C.shade)
   at(1, 7, 8, 1, C.shade)
+
+  drawSeason(at, status === 'working' && activity === 'coding' ? null : seasonOf(), 'mini')
 
   if (status === 'working') {
     drawEyes(activity, frame, at)

@@ -87,6 +87,27 @@ Change it with `/pet small`, `/pet medium` or `/pet large`. It applies immediate
 
 The `size` option in the plugin's options screen (shown at install time and in the config menu) sets the default for when no size has been chosen with `/pet`. Once you run `/pet <size>`, that choice wins over the option.
 
+## Seasonal outfits
+
+The pet and every subagent wear a hat or prop that follows the calendar, picked from the system date:
+
+![Seasonal outfits](docs/seasons.png)
+
+| Outfit        | Dates                           |
+| ------------- | ------------------------------- |
+| New Year      | Dec 31 - Jan 2                  |
+| Winter        | Dec 1 - Dec 30, Jan 3 - Jan 6   |
+| Valentine's   | Feb 7 - Feb 14                  |
+| St. Patrick   | Mar 10 - Mar 17                 |
+| Easter        | Easter Sunday, 7 days before to 1 after |
+| Independence  | Jul 1 - Jul 7                   |
+| Halloween     | Oct 20 - Nov 2                  |
+| Thanksgiving  | 4th Thursday of November, 6 days before to the day |
+
+Outside those dates the pet goes bare. The headphones keep priority while coding, so the outfit is hidden then.
+
+Set `CLAUDE_PET_SEASON` to `newyear`, `santa`, `heart`, `clover`, `easter`, `liberty`, `witch` or `turkey` to force one all year, or to `off` to disable outfits. To add or change one, edit `hooks/art/season.ts`: each outfit is a small character grid plus a date window.
+
 ## Install
 
 In any Claude Code session:
@@ -156,6 +177,7 @@ Layout:
 - `hooks/logic/size.ts`: size names, scales and fitting to the available rows.
 - `hooks/art/pixels.ts`: pixel canvas helpers and the main color set. `hooks/art/palette.ts` holds colors shared by the pet and the mini pets.
 - `hooks/logic/activity.ts`: decides which personality applies from the tool in use, its timing and errors.
+- `hooks/art/season.ts`: seasonal outfits, their date windows and the `CLAUDE_PET_SEASON` override.
 - `hooks/art/pet/`: the main pet and laptop art, one file per part (`screen`, `eyes`, `body`, `props`) assembled in `draw.ts`. Change colors and shapes here.
 - `hooks/art/mini/`: the mini subagent pets, split the same way, plus `desk.ts` and `identity.ts` (accent color, label, note), assembled in `draw.ts`.
 - `scripts/bump-version.py`: bumps the version in `plugin.json` from the files changed between two revisions.

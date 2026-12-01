@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate docs/pet.gif, docs/crew.gif and docs/demo.gif from the sprite code (needs Node 22.6+ and Pillow)."""
+"""Regenerate docs/pet.gif, docs/crew.gif, docs/demo.gif and docs/seasons.png from the sprite code (needs Node 22.6+ and Pillow)."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -16,6 +17,10 @@ FRAME_MS = 350
 PALETTE_COLORS = 48
 DEMO_SIZE = (642, 108)
 DEMO_SCALE = 6
+SEASONS = [
+    ("santa", "Winter"), ("newyear", "New Year"), ("heart", "Valentine's"), ("clover", "St. Patrick"),
+    ("easter", "Easter"), ("liberty", "Independence"), ("witch", "Halloween"), ("turkey", "Thanksgiving"),
+]
 
 
 def rgb(color: int) -> tuple[int, int, int]:
@@ -55,15 +60,36 @@ def save(frames: list[Image.Image], path: Path) -> None:
     paletted[0].save(path, save_all=True, append_images=paletted[1:], duration=FRAME_MS, loop=0, optimize=True)
 
 
-def main() -> None:
-    frames = json.loads(subprocess.run(
+def frames_for(season: str | None = None) -> dict:
+    env = {**os.environ, **({"CLAUDE_PET_SEASON": season} if season else {})}
+    return json.loads(subprocess.run(
         ["node", "--no-warnings", str(ROOT / "scripts" / "docs-frames.mjs")],
-        check=True, capture_output=True, text=True,
+        check=True, capture_output=True, text=True, env=env,
     ).stdout)
+
+
+def seasons_sheet(font) -> Image.Image:
+    cell, columns = (260, 150), 4
+    image = Image.new("RGB", (cell[0] * columns, cell[1] * -(-len(SEASONS) // columns)), BACKGROUND)
+    draw = ImageDraw.Draw(image)
+    for i, (season, name) in enumerate(SEASONS):
+        frames = frames_for(season)
+        left, top = (i % columns) * cell[0], (i // columns) * cell[1]
+        pet = next(p for n, p in frames["pet"][0] if n == "working")
+        mini = next(p for n, p in frames["crew"][0] if n == "working")
+        blit(draw, pet, left + 8, top + 14, 5)
+        blit(draw, mini, left + 160, top + 30, 5)
+        draw.text((left + cell[0] / 2, top + 128), name, font=font, fill=LABEL, anchor="mm")
+    return image
+
+
+def main() -> None:
+    frames = frames_for()
     font = ImageFont.truetype(FONT, 15)
     save([sheet(f, 4, (186, 130), (12, 10), 6, 107, font) for f in frames["pet"]], DOCS / "pet.gif")
     save([sheet(f, 5, (140, 125), (7, 10), 7, 100, font) for f in frames["crew"]], DOCS / "crew.gif")
     save([demo_frame(f) for f in frames["demo"]], DOCS / "demo.gif")
+    seasons_sheet(font).save(DOCS / "seasons.png", optimize=True)
 
 
 if __name__ == "__main__":

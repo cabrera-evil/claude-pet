@@ -4,6 +4,7 @@ import type { Activity } from '../../logic/activity'
 import { drawArms, drawZ } from './body'
 import { drawEyes } from './eyes'
 import { drawProps } from './props'
+import { drawSeason, seasonOf } from '../season'
 import { drawScreen } from './screen'
 
 export const draw = (mood: Mood, frame: number, activity: Activity): Pixels => {
@@ -17,6 +18,7 @@ export const draw = (mood: Mood, frame: number, activity: Activity): Pixels => {
   at(11, 4, 1, 7, C.shade)
   at(2, 10, 10, 1, C.shade)
   for (const x of [3, 5, 8, 10]) at(x, 11, 1, 2, C.shade)
+  drawSeason(at, mood === 'working' && activity === 'coding' ? null : seasonOf(), 'pet')
   drawArms(mood, activity, frame, at)
   drawEyes(mood, activity, frame, at, px)
   if (mood === 'working') drawProps(px, activity, frame)
