@@ -2,49 +2,46 @@ import type { Draw } from './pixels'
 
 export type Season = 'newyear' | 'heart' | 'clover' | 'easter' | 'liberty' | 'witch' | 'turkey' | 'santa'
 
-type Look = { colors: Record<string, number>; pet: readonly string[]; mini: readonly string[] }
+type Outfit = { colors: Record<string, number>; rows: readonly string[] }
+type Look = { pet: Outfit; mini: Outfit }
+
+const SANTA = { r: 0xdc2626, d: 0xa61b1b, w: 0xf8fafc }
+const GOLD = 0xfacc15
 
 // Each string is one sprite row; its index is the x coordinate and '.' is empty. Rows sit on the head.
+// The main pet and the subagents wear different outfits for the same season.
 const LOOKS: Record<Season, Look> = {
-  newyear: {
-    colors: { m: 0xd946ef, c: 0x22d3ee, y: 0xfacc15 },
-    pet: ['......yy......', '.....mmmm.....', '....mcmcmm....'],
-    mini: ['....yy....', '...mmmm...', '..mcmcmm..'],
-  },
-  easter: {
-    colors: { w: 0xf8fafc, p: 0xf9a8d4 },
-    pet: ['....ww..ww....', '....wp..pw....', '....wp..pw....'],
-    mini: ['..ww..ww..', '..wp..pw..', '..wp..pw..'],
-  },
-  liberty: {
-    colors: { b: 0x1d4ed8, w: 0xf8fafc, r: 0xdc2626 },
-    pet: ['....bbbbbb....', '....bwbbwb....', '...rwrwrwrw...'],
-    mini: ['...bbbb...', '...bwwb...', '.rwrwrwrw.'],
-  },
-  turkey: {
-    colors: { r: 0xdc2626, o: 0xf97316, y: 0xfacc15, n: 0x78350f },
-    pet: ['...r.o..o.r...', '...rooyyoor...', '...nnnnnnnn...'],
-    mini: ['..r.oo.r..', '..royyor..', '..nnnnnn..'],
-  },
   santa: {
-    colors: { r: 0xdc2626, d: 0xa61b1b, w: 0xf8fafc },
-    pet: ['......rrrww...', '....rrrrrd....', '..wwwwwwwwww..'],
-    mini: ['...rrww...', '..rrrrrd..', '.wwwwwwww.'],
+    pet: { colors: SANTA, rows: ['......rrrww...', '....rrrrrd....', '..wwwwwwwwww..'] },
+    mini: { colors: { g: 0x16a34a, d: 0x166534, r: 0xdc2626, y: GOLD }, rows: ['...ggy....', '..gggggd..', '.rrrrrrrr.'] },
   },
-  witch: {
-    colors: { p: 0x5b21b6, o: 0xf97316, y: 0xfacc15 },
-    pet: ['.......pp.....', '.....poyop....', '.pppppppppppp.'],
-    mini: ['....pp....', '...poyop..', 'pppppppppp'],
+  newyear: {
+    pet: { colors: { m: 0xd946ef, c: 0x22d3ee, y: GOLD }, rows: ['......yy......', '.....mmmm.....', '....mcmcmm....'] },
+    mini: { colors: { y: GOLD, r: 0xdc2626 }, rows: ['..y.yy.y..', '..yyyyyy..', '..yryyry..'] },
   },
   heart: {
-    colors: { p: 0xf472b6, h: 0xfbcfe8 },
-    pet: ['....hp..pp....', '....pppppp....', '.....pppp.....'],
-    mini: ['..hp..pp..', '..pppppp..', '...pppp...'],
+    pet: { colors: { p: 0xf472b6, h: 0xfbcfe8 }, rows: ['....hp..pp....', '....pppppp....', '.....pppp.....'] },
+    mini: { colors: { y: 0xfde047 }, rows: ['...yyyy...', '..y....y..', '...yyyy...'] },
   },
   clover: {
-    colors: { g: 0x22c55e, d: 0x15803d, k: 0x1c1917, y: 0xfacc15 },
-    pet: ['....gggggg....', '....kkyykk....', '...dddddddd...'],
-    mini: ['...gggg...', '...kyyk...', '.dddddddd.'],
+    pet: { colors: { g: 0x22c55e, d: 0x15803d, k: 0x1c1917, y: GOLD }, rows: ['....gggggg....', '....kkyykk....', '...dddddddd...'] },
+    mini: { colors: { r: 0xef4444, o: 0xf97316, y: GOLD }, rows: ['...rrrr...', '..roooor..', '.royyyyor.'] },
+  },
+  easter: {
+    pet: { colors: { w: 0xf8fafc, p: 0xf9a8d4 }, rows: ['....ww..ww....', '....wp..pw....', '....wp..pw....'] },
+    mini: { colors: { l: 0xc4b5fd, y: GOLD, p: 0xf9a8d4 }, rows: ['....ll....', '...lyyl...', '..lppppl..'] },
+  },
+  liberty: {
+    pet: { colors: { b: 0x1d4ed8, w: 0xf8fafc, r: 0xdc2626 }, rows: ['....bbbbbb....', '....bwbbwb....', '...rwrwrwrw...'] },
+    mini: { colors: { b: 0x1e3a8a, w: 0xf8fafc, y: GOLD }, rows: ['..........', '..bbwwbb..', '.yyyyyyyy.'] },
+  },
+  witch: {
+    pet: { colors: { p: 0x5b21b6, o: 0xf97316, y: GOLD }, rows: ['.......pp.....', '.....poyop....', '.pppppppppppp.'] },
+    mini: { colors: { o: 0xf97316, k: 0x1c1917, g: 0x22c55e }, rows: ['....gg....', '..okooko..', '.oooooooo.'] },
+  },
+  turkey: {
+    pet: { colors: { r: 0xdc2626, o: 0xf97316, y: GOLD, n: 0x78350f }, rows: ['...r.o..o.r...', '...rooyyoor...', '...nnnnnnnn...'] },
+    mini: { colors: { k: 0x292524, y: GOLD }, rows: ['...kkkk...', '...kyyk...', '.kkkkkkkk.'] },
   },
 }
 
@@ -88,8 +85,8 @@ export const seasonOf = (date = new Date(), force = globalThis.process?.env?.CLA
 
 export const drawSeason = (at: Draw, season: Season | null, size: 'pet' | 'mini') => {
   if (!season) return
-  const { colors, ...rows } = LOOKS[season]
-  rows[size].forEach((row, y) =>
+  const { colors, rows } = LOOKS[season][size]
+  rows.forEach((row, y) =>
     [...row].forEach((key, x) => {
       if (colors[key] !== undefined) at(x, y, 1, 1, colors[key])
     }),

@@ -89,24 +89,24 @@ The `size` option in the plugin's options screen (shown at install time and in t
 
 ## Seasonal outfits
 
-The pet and every subagent wear a hat or prop that follows the calendar, picked from the system date:
+The main pet and the subagents wear different outfits that follow the calendar, picked from the system date:
 
 ![Seasonal outfits](docs/seasons.png)
 
-| Outfit        | Dates                           |
-| ------------- | ------------------------------- |
-| New Year      | Dec 31 - Jan 2                  |
-| Winter        | Dec 1 - Dec 30, Jan 3 - Jan 6   |
-| Valentine's   | Feb 7 - Feb 14                  |
-| St. Patrick   | Mar 10 - Mar 17                 |
-| Easter        | Easter Sunday, 7 days before to 1 after |
-| Independence  | Jul 1 - Jul 7                   |
-| Halloween     | Oct 20 - Nov 2                  |
-| Thanksgiving  | 4th Thursday of November, 6 days before to the day |
+| Season       | Dates                                              | Main pet           | Subagents         |
+| ------------ | -------------------------------------------------- | ------------------ | ----------------- |
+| New Year     | Dec 31 - Jan 2                                     | Party hat          | Golden crown      |
+| Winter       | Dec 1 - Dec 30, Jan 3 - Jan 6                      | Santa hat          | Elf hat           |
+| Valentine's  | Feb 7 - Feb 14                                     | Pink heart         | Halo              |
+| St. Patrick  | Mar 10 - Mar 17                                    | Leprechaun hat     | Rainbow cap       |
+| Easter       | Easter Sunday, 7 days before to 1 after            | Bunny ears         | Easter egg        |
+| Independence | Jul 1 - Jul 7                                      | Stars-and-stripes top hat | Tricorn hat |
+| Halloween    | Oct 20 - Nov 2                                     | Witch hat          | Pumpkin           |
+| Thanksgiving | 4th Thursday of November, 6 days before to the day | Feather crown      | Pilgrim hat       |
 
 Outside those dates the pet goes bare. The headphones keep priority while coding, so the outfit is hidden then.
 
-Set `CLAUDE_PET_SEASON` to `newyear`, `santa`, `heart`, `clover`, `easter`, `liberty`, `witch` or `turkey` to force one all year, or to `off` to disable outfits. To add or change one, edit `hooks/art/season.ts`: each outfit is a small character grid plus a date window.
+Set `CLAUDE_PET_SEASON` to `newyear`, `santa`, `heart`, `clover`, `easter`, `liberty`, `witch` or `turkey` to force one all year, or to `off` to disable outfits. To add or change one, edit `hooks/art/season.ts`: each season has one small character grid for the pet and one for the subagents, plus a date window.
 
 ## Install
 
